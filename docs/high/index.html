@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المسار المرتفع: ابحث عن مسار بديل — محقّق الشبكة الغذائية</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .meter { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .meter div { border-radius: 14px; padding: 8px 12px; background: var(--violet-2); border: 2px solid #d9c3f2; }
+  .meter b { font-size: 1.6rem; display: block; }
+  .plist { list-style: none; padding: 0; margin: 6px 0; }
+  .plist li { padding: 6px 10px; margin: 4px 0; border-radius: 10px; background: #fff; border: 2px solid var(--line); font-weight: 700; }
+  .plist li.off { text-decoration: line-through; color: #8b959c; border-style: dashed; }
+  .plist li.off::after { content: ' — متوقف مؤقتًا'; text-decoration: none; display: inline; font-weight: 400; }
+  .mission { border-inline-start: 6px solid var(--high); padding-inline-start: 12px; }
+</style>
+</head>
+<body data-title="المسار المرتفع · ابحث عن مسار بديل">
+<main>
+  <section class="card hero">
+    <div>
+      <span class="path-tag high">★ المسار المرتفع</span>
+      <h1>ابحث عن مسار بديل</h1>
+      <p>للكائن الواحد قد يكون أكثر من مصدر غذاء. في هذه المحاكاة تعطّل كائنًا مؤقتًا، ثم تحلّل المسارات المتبقية، وتفسّر أثر ذلك على الغذاء المتاح.</p>
+    </div>
+    <svg class="mascot" viewBox="0 0 160 160" role="img" aria-label="الهدهد المحقّق"><use href="#art-mascot-magnifier"/></svg>
+  </section>
+
+  <details class="card tight">
+    <summary><b>كيف أبدأ؟ (مثال)</b></summary>
+    <p><b>المسار</b> سلسلة غذائية داخل الشبكة تبدأ بنبات وتنتهي بالكائن الذي أتتبّعه، مثل: العشب ← الجراد ← السحلية ← الصقر. إذا عطّلتُ الجراد مؤقتًا يتوقف كل مسار يمرّ به، فأبحث عن <b>مسار بديل</b> ما زال يوصل الطاقة إلى الصقر.</p>
+    <p class="muted">النموذج يبيّن الأثر المباشر على توافر الغذاء، ولا يكفي للجزم بأن كائنًا سيختفي.</p>
+  </details>
+
+  <section class="card">
+    <h2>المحاكاة: شبكة البرّ</h2>
+    <p class="muted">اضغط على أي كائن لتعطّله مؤقتًا أو تعيده. الأسهم البرتقالية مسارات ما زالت توصل الطاقة إلى الكائن الذي تتتبّعه.</p>
+    <div class="chips" id="targets" role="group" aria-label="الكائن الذي أتتبّع غذاءه"></div>
+    <div class="diagram wide" id="sim"></div>
+    <div class="meter" style="margin-top:10px">
+      <div><span>مصادر الغذاء المباشرة المتاحة</span><b id="m-src"></b></div>
+      <div><span>المسارات التي توصل الطاقة</span><b id="m-paths"></b></div>
+    </div>
+    <ul class="plist" id="plist"></ul>
+    <button type="button" class="btn secondary" id="reset">↺ أعد كل الكائنات</button>
+  </section>
+
+  <section class="card" id="missions">
+    <h2>مهام المحقّق</h2>
+    <div id="mission"></div>
+  </section>
+
+  <section class="card hidden" id="check-wrap">
+    <h2>التقويم القصير</h2>
+    <div id="check"></div>
+  </section>
+
+  <section class="card hidden" id="done">
+    <h2>أنهيت مسارك! <span class="stars" id="final-stars"></span></h2>
+    <p id="done-msg"></p>
+    <div class="paths">
+      <a class="pathcard low" href="../low/index.html"><span class="sym" aria-hidden="true">●</span> <b>المسار المنخفض</b><br>رتّب السلسلة</a>
+      <a class="pathcard mid" href="../mid/index.html"><span class="sym" aria-hidden="true">▲</span> <b>المسار المتوسط</b><br>اتبع الأسهم (واقع معزز)</a>
+      <a class="pathcard" style="border-color:var(--amber)" href="../index.html"><span class="sym" aria-hidden="true">🎯</span> <b>واجهة الهدف التعليمي</b></a>
+    </div>
+  </section>
+</main>
+<nav class="actionbar"><button type="button" class="btn" id="action" disabled>أكمل المهمة</button></nav>
+<script src="../assets/data.js"></script><script src="../assets/webdiagram.js"></script><script src="../assets/art.js"></script><script src="../assets/common.js"></script>
+<script src="high.js"></script>
+</body>
+</html>

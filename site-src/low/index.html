@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المسار المنخفض: رتّب السلسلة — محقّق الشبكة الغذائية</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .board { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 4px; margin: 10px 0; }
+  .slot { flex: 1 1 0; max-width: 170px; min-height: 150px; border: 3px dashed #c9b48a; border-radius: 18px; background: #fffdf7; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px; font: 700 .95rem 'Tajawal', sans-serif; color: var(--ink-2); cursor: pointer; }
+  .slot.filled { border-style: solid; border-color: #e08a1e; color: var(--ink); }
+  .slot.bad { border-color: var(--coral); background: var(--coral-2); }
+  .slot.good { border-color: var(--forest-2); background: var(--leaf); }
+  .slot svg { width: 86px; height: 86px; }
+  .arrowbtn { flex: 0 0 56px; height: 56px; border-radius: 50%; border: 3px solid var(--ink); background: #fff; font: 800 1.7rem 'Tajawal', sans-serif; cursor: pointer; display: grid; place-items: center; }
+  .arrowbtn.bad { background: var(--coral-2); border-color: var(--coral); }
+  .arrowbtn.good { background: var(--leaf); border-color: var(--forest-2); }
+  .pool { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; min-height: 140px; }
+  .cardbtn { width: 130px; border: 3px solid #e08a1e; border-radius: 18px; background: #fff; padding: 6px; font: 700 1rem 'Tajawal', sans-serif; cursor: pointer; display: flex; flex-direction: column; align-items: center; }
+  .cardbtn svg { width: 90px; height: 90px; }
+  .ends { display: flex; justify-content: space-between; font-weight: 700; color: var(--ink-2); font-size: .9rem; }
+  @media (max-width: 520px) { .slot { min-height: 120px; } .slot svg { width: 60px; height: 60px; } .arrowbtn { flex-basis: 44px; height: 44px; font-size: 1.3rem; } .cardbtn { width: 100px; } .cardbtn svg { width: 66px; height: 66px; } }
+</style>
+</head>
+<body data-title="المسار المنخفض · رتّب السلسلة">
+<main>
+  <section class="card hero">
+    <div>
+      <span class="path-tag low">● المسار المنخفض</span>
+      <h1>رتّب السلسلة</h1>
+      <p>رتّب ثلاثة كائنات في سلسلة غذائية، ثم اضغط على كل سهم ليتجه من الغذاء إلى الكائن الذي يأكله.</p>
+    </div>
+    <svg class="mascot" viewBox="0 0 160 160" role="img" aria-label="الهدهد المحقّق"><use href="#art-mascot-think"/></svg>
+  </section>
+
+  <details class="card tight">
+    <summary><b>كيف أبدأ؟ (مثال)</b></summary>
+    <p>١. أبحث عن <b>النبات</b> أولًا، لأنه يصنع غذاءه بنفسه: أضعه في خانة البداية (يمين).<br>
+    ٢. أسأل: <b>من يأكل النبات؟</b> أضعه في الخانة الثانية.<br>
+    ٣. أسأل: <b>من يأكل هذا الحيوان؟</b> أضعه في الخانة الأخيرة.<br>
+    ٤. أضغط على كل سهم حتى يتجه من الغذاء إلى آكله.</p>
+    <div class="diagram" id="example"></div>
+  </details>
+
+  <section class="card" id="game">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2 id="round-title" style="margin:0"></h2><span class="stars" id="stars" aria-label="النجوم"></span></div>
+    <div class="ends"><span>البداية ←</span><span>← النهاية</span></div>
+    <div class="board" id="board"></div>
+    <p class="muted" style="text-align:center">اضغط على صورة لتضعها في أول خانة فارغة. اضغط على الخانة لتعيد الصورة.</p>
+    <div class="pool" id="pool"></div>
+    <div id="fb" aria-live="polite"></div>
+  </section>
+
+  <section class="card hidden" id="check-wrap">
+    <h2>التقويم القصير</h2>
+    <p>أجب عن ثلاثة أسئلة. إذا أخطأت ستعرف السبب وتجرّب مرة أخرى.</p>
+    <div id="check"></div>
+  </section>
+
+  <section class="card hidden" id="done">
+    <h2>أنهيت مسارك! <span class="stars" id="final-stars"></span></h2>
+    <p id="done-msg"></p>
+    <div class="paths">
+      <a class="pathcard mid" href="../mid/index.html"><span class="sym" aria-hidden="true">▲</span> <b>المسار المتوسط</b><br>اتبع الأسهم — للتدريب الإضافي</a>
+      <a class="pathcard high" href="../high/index.html"><span class="sym" aria-hidden="true">★</span> <b>المسار المرتفع</b><br>ابحث عن مسار بديل</a>
+      <a class="pathcard" style="border-color:var(--amber)" href="../index.html"><span class="sym" aria-hidden="true">🎯</span> <b>واجهة الهدف التعليمي</b></a>
+    </div>
+  </section>
+</main>
+<nav class="actionbar">
+  <button type="button" class="btn" id="action">تحقّق</button>
+</nav>
+<script src="../assets/data.js"></script><script src="../assets/webdiagram.js"></script><script src="../assets/art.js"></script><script src="../assets/common.js"></script>
+<script src="low.js"></script>
+</body>
+</html>

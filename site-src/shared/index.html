@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نشاط الواقع المعزز المشترك: محقّق المزرعة — محقّق الشبكة الغذائية</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-title="النشاط المشترك · محقّق المزرعة">
+<div class="ar-host" id="ar-host"></div>
+<div class="ar-status" id="ar-status" aria-live="polite"></div>
+<main>
+  <section class="card hero">
+    <div>
+      <span class="kicker">لكل الطلاب بعد إكمال المسارات</span>
+      <h1>محقّق المزرعة</h1>
+      <p>شبكة غذائية جديدة تظهر فوق بطاقة المحقّق. اختر كائنًا قلّ عدده، ثم تتبّع الأسهم الخارجة منه لتعرف أيّ الكائنات يتأثر غذاؤها مباشرة.</p>
+    </div>
+    <svg class="mascot" viewBox="0 0 160 160" role="img" aria-label="الهدهد المحقّق"><use href="#art-mascot-wave"/></svg>
+  </section>
+
+  <section class="card tight">
+    <h2>اختر طريقة العرض</h2>
+    <div class="modebar">
+      <button type="button" class="btn blue" id="ar-start">📷 شغّل الكاميرا (واقع معزز)</button>
+      <a class="btn secondary" href="../marker/index.html" target="_blank" rel="noopener">بطاقة المحقّق للطباعة</a>
+    </div>
+    <p class="muted small" id="mode-note">وجّه الكاميرا نحو بطاقة المحقّق. إذا لم تعمل الكاميرا، أكمل بالنسخة المصوّرة في الأسفل؛ إنها النشاط نفسه.</p>
+  </section>
+
+  <section class="card tight">
+    <h2 id="view-title">النسخة المصوّرة</h2>
+    <div class="diagram wide" id="stage2d"></div>
+  </section>
+
+  <section class="card ar-keep" id="panel">
+    <span class="kicker" id="step-k"></span>
+    <h2 id="step-title"></h2>
+    <p id="step-text"></p>
+    <div class="chips" id="chips"></div>
+    <div id="step-extra"></div>
+    <div id="step-fb" aria-live="polite"></div>
+  </section>
+</main>
+<nav class="actionbar">
+  <button type="button" class="btn secondary hidden" id="ar-stop">✕ أغلق الكاميرا</button>
+  <button type="button" class="btn" id="action" disabled>التالي</button>
+</nav>
+<script src="../assets/data.js"></script><script src="../assets/webdiagram.js"></script><script src="../assets/art.js"></script><script src="../assets/common.js"></script><script src="../assets/ar.js"></script>
+<script src="shared.js"></script>
+</body>
+</html>

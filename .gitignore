@@ -1,0 +1,9 @@
+node_modules/
+.venv/
+dist/
+shots/
+art-check/*.png
+tests/*.y4m
+tests/*.y4m.png
+textbook/
+*.log

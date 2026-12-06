@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المسار المتوسط: اتبع الأسهم — محقّق الشبكة الغذائية</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-title="المسار المتوسط · اتبع الأسهم">
+<div class="ar-host" id="ar-host"></div>
+<div class="ar-status" id="ar-status" aria-live="polite"></div>
+<main>
+  <section class="card hero">
+    <div>
+      <span class="path-tag mid">▲ المسار المتوسط</span>
+      <h1>اتبع الأسهم</h1>
+      <p>ستظهر أمامك سلسلتان غذائيتان فوق بطاقة المحقّق. اختر علاقة غذائية، وتتبّع السهم من الغذاء إلى الكائن الذي يأكله، ثم اكتشف كيف تصنع السلسلتان شبكة.</p>
+    </div>
+    <svg class="mascot" viewBox="0 0 160 160" role="img" aria-label="الهدهد المحقّق"><use href="#art-mascot-magnifier"/></svg>
+  </section>
+
+  <details class="card tight">
+    <summary><b>كيف أبدأ؟ (مثال)</b></summary>
+    <p>أختار العلاقة «العشب ← الجراد». أرى الكرة الصفراء تتحرك من <b>العشب</b> إلى <b>الجراد</b>: هذه الطاقة تنتقل مع الغذاء. إذن الجراد يأكل العشب، والسهم يبدأ من الغذاء وينتهي عند آكله.</p>
+  </details>
+
+  <section class="card tight">
+    <h2>اختر طريقة العرض</h2>
+    <div class="modebar">
+      <button type="button" class="btn blue" id="ar-start">📷 شغّل الكاميرا (واقع معزز)</button>
+      <a class="btn secondary" href="../marker/index.html" target="_blank" rel="noopener">بطاقة المحقّق للطباعة</a>
+    </div>
+    <p class="muted small" id="mode-note">وجّه الكاميرا نحو بطاقة المحقّق المطبوعة أو المعروضة على شاشة أخرى. إذا لم تعمل الكاميرا، أكمل النشاط بالنسخة المصوّرة في الأسفل؛ إنها النشاط نفسه.</p>
+  </section>
+
+  <section class="card tight">
+    <h2 id="view-title">النسخة المصوّرة</h2>
+    <div class="diagram" id="stage2d"></div>
+  </section>
+
+  <section class="card ar-keep" id="panel">
+    <span class="kicker" id="step-k"></span>
+    <h2 id="step-title"></h2>
+    <p id="step-text"></p>
+    <div class="relations" id="relations"></div>
+    <div id="step-fb" aria-live="polite"></div>
+  </section>
+
+  <section class="card hidden" id="check-wrap">
+    <h2>التقويم القصير</h2>
+    <div id="check"></div>
+  </section>
+
+  <section class="card hidden" id="done">
+    <h2>أنهيت مسارك! <span class="stars" id="final-stars"></span></h2>
+    <p id="done-msg"></p>
+    <div class="paths">
+      <a class="pathcard low" href="../low/index.html"><span class="sym" aria-hidden="true">●</span> <b>المسار المنخفض</b><br>رتّب السلسلة — للمراجعة</a>
+      <a class="pathcard high" href="../high/index.html"><span class="sym" aria-hidden="true">★</span> <b>المسار المرتفع</b><br>ابحث عن مسار بديل — للإثراء</a>
+      <a class="pathcard" style="border-color:var(--amber)" href="../index.html"><span class="sym" aria-hidden="true">🎯</span> <b>واجهة الهدف التعليمي</b></a>
+    </div>
+  </section>
+</main>
+<nav class="actionbar">
+  <button type="button" class="btn secondary hidden" id="ar-stop">✕ أغلق الكاميرا</button>
+  <button type="button" class="btn" id="action" disabled>التالي</button>
+</nav>
+<script src="../assets/data.js"></script><script src="../assets/webdiagram.js"></script><script src="../assets/art.js"></script><script src="../assets/common.js"></script><script src="../assets/ar.js"></script>
+<script src="mid.js"></script>
+</body>
+</html>

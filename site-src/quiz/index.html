@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الاختبار التشخيصي — محقّق الشبكة الغذائية</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-title="الاختبار التشخيصي">
+<main>
+  <section class="card" id="intro">
+    <h1>الاختبار التشخيصي</h1>
+    <p>عشرون سؤالًا، لكل سؤال خمس درجات، والمجموع <b>١٠٠ درجة</b>. اختر إجابة واحدة لكل سؤال. لا تقلق، فالاختبار يساعدنا على اختيار المسار المناسب لك.</p>
+    <table>
+      <tr><th>درجتك</th><th>مسارك</th></tr>
+      <tr><td>أقل من ٢٥</td><td><span class="path-tag low">● المسار المنخفض</span></td></tr>
+      <tr><td>من ٢٥ إلى ٧٥</td><td><span class="path-tag mid">▲ المسار المتوسط</span></td></tr>
+      <tr><td>أكثر من ٧٥</td><td><span class="path-tag high">★ المسار المرتفع</span></td></tr>
+    </table>
+  </section>
+
+  <section id="runner" class="hidden">
+    <div class="card tight">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b id="counter"></b><span class="muted" id="skill"></span></div>
+      <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+    </div>
+    <div class="card" id="qbox" aria-live="polite"></div>
+  </section>
+
+  <section id="result" class="hidden"></section>
+</main>
+<nav class="actionbar">
+  <button type="button" class="btn" id="start">ابدأ الاختبار</button>
+  <button type="button" class="btn secondary hidden" id="prev">السابق</button>
+  <button type="button" class="btn hidden" id="next" disabled>التالي</button>
+</nav>
+<script src="../assets/data.js"></script><script src="../assets/webdiagram.js"></script><script src="../assets/art.js"></script><script src="../assets/common.js"></script>
+<script src="quiz.js"></script>
+</body>
+</html>

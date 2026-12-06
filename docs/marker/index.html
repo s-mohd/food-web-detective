@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بطاقة المحقّق للطباعة — محقّق الشبكة الغذائية</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .print-card { max-width: 520px; margin: 0 auto; text-align: center; border: 3px dashed #c9b48a; border-radius: 18px; padding: 16px; background: #fff; }
+  .print-card img { width: 100%; max-width: 420px; height: auto; display: block; margin: 0 auto; }
+  @media print { main > .card:not(.print-card) { display: none; } .print-card { border: 2px dashed #999; } }
+</style>
+</head>
+<body data-title="بطاقة المحقّق">
+<main>
+  <section class="card">
+    <h1>بطاقة المحقّق</h1>
+    <p>يحتاج نشاطا الواقع المعزز (<a href="../mid/index.html">اتبع الأسهم</a> و<a href="../shared/index.html">محقّق المزرعة</a>) إلى هذه البطاقة. اطبعها بعرض ١٠ إلى ١٥ سم على ورق أبيض غير لامع، أو اعرضها على شاشة جهاز آخر.</p>
+    <ul>
+      <li>اترك الإطار الأسود والهامش الأبيض حول البطاقة كما هما.</li>
+      <li>ضع البطاقة على طاولة في مكان جيد الإضاءة، وأمسك الجهاز على بعد ٣٠ إلى ٥٠ سم منها.</li>
+      <li>إذا لم تعمل الكاميرا، استخدم النسخة المصوّرة داخل كل نشاط.</li>
+    </ul>
+    <button type="button" class="btn secondary" onclick="window.print()">🖨 اطبع البطاقة</button>
+  </section>
+  <section class="print-card">
+    <img src="marker.png" alt="بطاقة المحقّق: إطار أسود سميك في وسطه عدسة مكبّرة وورقة شجر ومربع صغير">
+    <p><b>محقّق الشبكة الغذائية</b> — وجّه الكاميرا نحو هذه البطاقة</p>
+  </section>
+</main>
+<script src="../assets/data.js"></script><script src="../assets/webdiagram.js"></script><script src="../assets/art.js"></script><script src="../assets/common.js"></script>
+</body>
+</html>

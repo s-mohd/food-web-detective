@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مشهد الواقع المعزز</title>
+<style>html { background: #000; } body { margin: 0; overflow: hidden; background: transparent; }</style>
+<script src="lib/aframe-v1.6.0.min.js"></script>
+<script src="lib/aframe-ar.js"></script>
+</head>
+<body>
+<a-scene embedded vr-mode-ui="enabled: false" loading-screen="enabled: false" renderer="antialias: true; alpha: true; colorManagement: true"
+  arjs="sourceType: webcam; debugUIEnabled: false; detectionMode: mono; patternRatio: 0.5; cameraParametersUrl: lib/camera_para.dat">
+  <a-assets timeout="8000" id="assets"></a-assets>
+  <a-marker id="fw-marker" type="pattern" url="ar/marker.patt" smooth="true" smoothCount="5" smoothTolerance="0.01" smoothThreshold="2" emitevents="true">
+    <a-entity id="fw-world"></a-entity>
+  </a-marker>
+  <a-entity camera></a-entity>
+</a-scene>
+<script src="ar-frame.js"></script>
+</body>
+</html>

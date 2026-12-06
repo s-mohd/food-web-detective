@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-root="./">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محقّق الشبكة الغذائية — واجهة الهدف التعليمي</title>
+<meta name="description" content="أنشطة تفاعلية لدرس السلاسل والشبكات الغذائية — العلوم، الصف الثالث الابتدائي">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-title="واجهة الهدف التعليمي">
+<main>
+  <section class="card hero">
+    <div>
+      <span class="kicker">العلوم · الصف الثالث · وحدة النظام البيئي</span>
+      <h1>محقّق الشبكة الغذائية</h1>
+      <p>أنا الهدهد المحقّق. سنكتشف معًا من يأكل من، ونتتبّع الأسهم لنفسّر ما يحدث للغذاء عندما يقلّ عدد كائن في الشبكة.</p>
+    </div>
+    <svg class="mascot" viewBox="0 0 160 160" role="img" aria-label="الهدهد المحقّق يلوّح"><use href="#art-mascot-wave"/></svg>
+  </section>
+
+  <section class="card">
+    <h2>🎯 هدفي في هذا الدرس</h2>
+    <p class="goal" id="objective"></p>
+  </section>
+
+  <section class="card" id="opening">
+    <h2>🔎 سؤال المحقّق</h2>
+    <p class="q" id="opening-q"></p>
+    <div class="diagram" id="garden"></div>
+    <p class="muted">السهم يتجه من الغذاء إلى الكائن الذي يأكله.</p>
+    <button type="button" class="btn secondary" id="reveal">أظهر الأسهم الخارجة من الجراد</button>
+    <div id="reveal-fb" aria-live="polite"></div>
+  </section>
+
+  <section class="card">
+    <h2>🧭 رحلتي خطوة بخطوة</h2>
+    <ol class="steps">
+      <li><a href="quiz/index.html"><b>الاختبار التشخيصي</b></a> — عشرون سؤالًا، الدرجة من مئة، تحدّد مسارك.</li>
+      <li><b>مساري</b> — أكمل نشاط مساري وتقويمه القصير.</li>
+      <li><a href="shared/index.html"><b>نشاط الواقع المعزز المشترك</b></a> — شبكة المزرعة أمامي بكاميرا الجهاز.</li>
+      <li><a href="final/index.html"><b>التقويم النهائي</b></a> — ثلاث حالات خلال عشر دقائق.</li>
+    </ol>
+  </section>
+
+  <section class="card" id="paths">
+    <h2>⇄ المسارات الثلاثة</h2>
+    <p id="mypath" class="muted">بعد الاختبار ستظهر هنا درجتك ومسارك. ويمكنك اختيار المسار من درجتك حسب الجدول.</p>
+    <div class="paths">
+      <a class="pathcard low" href="low/index.html"><span class="sym" aria-hidden="true">●</span> <b>المسار المنخفض</b><br>رتّب السلسلة<br><span class="muted">الدرجة أقل من ٢٥</span></a>
+      <a class="pathcard mid" href="mid/index.html"><span class="sym" aria-hidden="true">▲</span> <b>المسار المتوسط</b><br>اتبع الأسهم (واقع معزز)<br><span class="muted">الدرجة من ٢٥ إلى ٧٥</span></a>
+      <a class="pathcard high" href="high/index.html"><span class="sym" aria-hidden="true">★</span> <b>المسار المرتفع</b><br>ابحث عن مسار بديل<br><span class="muted">الدرجة أكثر من ٧٥</span></a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🧑‍🏫 ركن المعلّم</h2>
+    <ul>
+      <li><a href="marker/index.html">بطاقة المحقّق للطباعة</a> — يحتاجها نشاطا الواقع المعزز.</li>
+      <li>تُحفظ نتائج الطالب في المتصفح على جهازه فقط، ولا تُرسل إلى أي خادم.</li>
+    </ul>
+  </section>
+</main>
+<nav class="actionbar"><a class="btn" id="main-action" href="quiz/index.html">ابدأ الاختبار التشخيصي</a></nav>
+<noscript><p class="noscript">تحتاج هذه الصفحة إلى تفعيل JavaScript.</p></noscript>
+<script src="assets/data.js"></script><script src="assets/webdiagram.js"></script><script src="assets/art.js"></script><script src="assets/common.js"></script>
+<script src="assets/hub.js"></script>
+</body>
+</html>

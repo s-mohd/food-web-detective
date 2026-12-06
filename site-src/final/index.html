@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التقويم النهائي — محقّق الشبكة الغذائية</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .casehead { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .part { margin: 12px 0; padding-top: 10px; border-top: 2px dashed var(--line); }
+  .verdict { font-weight: 800; }
+  .teacher { background: #f4f7fb; border-color: #c9d8ea; }
+  .tbtns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tbtns .chip[aria-pressed=true][data-v="1"] { border-color: var(--forest-2); background: var(--leaf); }
+  .tbtns .chip[aria-pressed=true][data-v="0"] { border-color: var(--coral); background: var(--coral-2); }
+  .big { font: 800 2rem 'Baloo Bhaijaan 2', sans-serif; }
+</style>
+</head>
+<body data-title="التقويم النهائي">
+<main>
+  <section class="card" id="intro">
+    <span class="kicker">تقويم الهدف التعليمي</span>
+    <h1>ثلاث حالات خلال عشر دقائق</h1>
+    <p class="goal" id="objective"></p>
+    <ol class="steps">
+      <li>اقرأ الحالة وانظر إلى شبكة المزرعة.</li>
+      <li>اضغط على الكائن الذي يتأثر غذاؤه <b>مباشرة</b>.</li>
+      <li>اختر الدليل من الشبكة، ثم اكتب تفسيرك بكلماتك.</li>
+    </ol>
+    <p>تُحسب الحالة صحيحة إذا اخترت كائنًا يأكل الكائن الذي قلّ عدده، وفسّرت ذلك بالسهم الذي يربطهما. <b>تحقّق الهدف إذا أجبت بشكل صحيح عن حالتين من ثلاث.</b></p>
+  </section>
+
+  <section id="runner" class="hidden">
+    <div class="card tight casehead">
+      <b id="case-k"></b>
+      <span class="timer" id="timer" role="timer" aria-live="off">١٠:٠٠</span>
+    </div>
+    <div class="card">
+      <h2 id="case-title"></h2>
+      <div class="diagram wide" id="web"></div>
+      <div class="part">
+        <p class="q">١. اضغط على الكائن (أو الكائنات) التي يتأثر غذاؤها مباشرة:</p>
+        <div class="chips" id="pick"></div>
+      </div>
+      <div class="part">
+        <p class="q">٢. اختر الدليل من الشبكة:</p>
+        <div class="opts" id="reasons" role="radiogroup" aria-label="الدليل"></div>
+      </div>
+      <div class="part">
+        <p class="q">٣. اكتب تفسيرك بكلماتك <span class="muted">(يراجعه معلّمك)</span>:</p>
+        <label class="muted small" for="why">ابدأ هكذا: «قلّ عدد … ، و… غذاء لـ… ، لذلك …»</label>
+        <textarea id="why" placeholder="قلّ عدد …"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden"></section>
+</main>
+<nav class="actionbar"><button type="button" class="btn" id="action">ابدأ التقويم (١٠ دقائق)</button></nav>
+<script src="../assets/data.js"></script><script src="../assets/webdiagram.js"></script><script src="../assets/art.js"></script><script src="../assets/common.js"></script>
+<script src="final.js"></script>
+</body>
+</html>
