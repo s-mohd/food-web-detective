@@ -86,13 +86,13 @@
 
   var STATUS = { loading: 'جارٍ تشغيل الكاميرا…', searching: 'وجّه الكاميرا نحو بطاقة المحقّق 🔍', found: '✔ وجدتُ البطاقة!', lost: 'أعد توجيه الكاميرا نحو بطاقة المحقّق', error: 'تعذّر تشغيل الكاميرا. أكمل بالنسخة المصوّرة.' };
   function status(k) {
-    U.$('#ar-status').textContent = STATUS[k] || '';
+    var st = U.$('#ar-status'); st.textContent = STATUS[k] || ''; st.classList.remove('fade'); clearTimeout(window.__stT); if (k === 'found') window.__stT = setTimeout(function () { st.classList.add('fade'); }, 2000);
     if (k === 'error') { stopAR(); U.$('#mode-note').innerHTML = '<b>' + STATUS.error + '</b>'; }
   }
   function stopAR() { stage.stopAR(); U.$('#ar-stop').classList.add('hidden'); U.$('#view-title').textContent = 'النسخة المصوّرة'; }
 
   document.addEventListener('DOMContentLoaded', function () {
-    stage = new window.FWStage({ web: 'mid', scale: 0.34, el2d: U.$('#stage2d'), arHost: U.$('#ar-host'), onStatus: status });
+    stage = new window.FWStage({ web: 'mid', scale: 0.3, el2d: U.$('#stage2d'), arHost: U.$('#ar-host'), onStatus: status });
     U.$('#ar-start').onclick = function () {
       if (!stage.canUseCamera()) { U.$('#mode-note').innerHTML = '<b>هذا المتصفح لا يسمح بالكاميرا هنا (تحتاج الصفحة إلى رابط آمن https).</b> أكمل النشاط بالنسخة المصوّرة.'; return; }
       stage.startAR().then(function () { window.__usedAR = true; U.$('#ar-stop').classList.remove('hidden'); U.$('#view-title').textContent = 'الواقع المعزز'; })

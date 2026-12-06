@@ -139,3 +139,4 @@ body:not(.ar-on) .ar-status { display: none; }
 .relbtn.done { border-color: var(--forest-2); background: var(--leaf); }
 .relbtn[aria-pressed=true] { border-color: #e07a00; background: var(--amber-2); }
 .modebar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.ar-status { transition: opacity .6s; } .ar-status.fade { opacity: 0; pointer-events: none; }

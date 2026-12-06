@@ -44,7 +44,7 @@
       s += '<path d="M28 28 L122 122 M122 28 L28 122" stroke="#d9493b" stroke-width="9" stroke-linecap="round"/>';
       s += badge('معطّل مؤقتًا', '#6b4fa0');
     }
-    if (st.affected && st.affected[id]) s += badge(st.affected[id], '#b5520c', true);
+    if (st.affected && st.affected[id]) s += badge(st.affected[id], '#b5520c');
     if (opt.marks && opt.marks[id]) s += '<g transform="translate(' + (CW - 30) + ',-16)"><circle r="26" cx="14" cy="14" fill="' + opt.marks[id].c + '" stroke="#fff" stroke-width="4"/><text x="14" y="26" text-anchor="middle" font-size="32" font-weight="800" fill="#fff">' + opt.marks[id].t + '</text></g>';
     return s + '</g>';
   }
