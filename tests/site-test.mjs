@@ -3,7 +3,7 @@ import { chromium } from 'playwright';
 import fs from 'node:fs';
 const BASE = process.argv[2] || 'http://localhost:8419/';
 const R = new URL('..', import.meta.url).pathname;
-const SHOTS = R + 'shots/test/'; fs.mkdirSync(SHOTS, { recursive: true });
+const SHOTS = R + (process.env.SHOTS || 'shots/test/'); fs.mkdirSync(SHOTS, { recursive: true });
 const results = []; let failed = 0;
 function ok(name, cond, extra = '') { results.push((cond ? '✔ ' : '✘ ') + name + (extra ? ' — ' + extra : '')); if (!cond) failed++; }
 
@@ -282,7 +282,7 @@ for (const p of ['marker/index.html', 'mid/index.html', 'high/index.html', 'shar
 }
 
 await browser.close();
-fs.writeFileSync(R + 'shots/test/results.txt', results.join('\n') + '\n');
+fs.writeFileSync(SHOTS + 'results.txt', results.join('\n') + '\n');
 console.log(results.join('\n'));
 console.log(failed ? `\n${failed} FAILED` : '\nALL PASSED (' + results.length + ')');
 process.exit(failed ? 1 : 0);

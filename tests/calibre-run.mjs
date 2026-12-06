@@ -45,14 +45,17 @@ async function clickVisible(text, maxPages = 8) {
 const MODE = process.argv[2] || 'full';
 if (MODE === 'full') {
   await key(' ');
-  await shot('r01-cover');
-  await key('PageDown'); await key('PageDown');
-  await shot('r02-cover-data');
-  log.push('الصفحة: ' + await where());
+  log.push('الصفحة عند الفتح: ' + await where());
 }
 await clickVisible('⌂ الفهرس');
 log.push('بعد النقر: ' + await where());
 await shot('r03-toc');
+await clickVisible('الغلاف وبيانات الطالب والمقرر');
+log.push('بعد النقر: ' + await where());
+await shot('r00-cover');
+await key('PageDown');
+await shot('r02-cover-data');
+await clickVisible('⌂ الفهرس');
 const tocLinks = await bookEval(`[...document.querySelectorAll('#toc a')].map(a => a.getAttribute('href'))`);
 log.push('روابط الفهرس: ' + (tocLinks || []).length);
 await clickVisible('المعرفة السابقة والاختبار التشخيصي');
