@@ -16,7 +16,7 @@ async function bookEval(expr) {
   const tree = await send('Page.getFrameTree');
   const child = tree.result.frameTree.childFrames && tree.result.frameTree.childFrames[0].frame;
   const w = await send('Page.createIsolatedWorld', { frameId: child.id, worldName: 'probe' + Math.random() });
-  const r = await send('Runtime.evaluate', { expression: expr, contextId: w.result.executionContextId, returnByValue: true });
+  const r = await send('Runtime.evaluate', { expression: expr, contextId: w.result.executionContextId, returnByValue: true, awaitPromise: true });
   return r.result.result && r.result.result.value;
 }
 async function frameOffset() {
@@ -58,7 +58,7 @@ await shot('r02-cover-data');
 await clickVisible('⌂ الفهرس');
 const tocLinks = await bookEval(`[...document.querySelectorAll('#toc a')].map(a => a.getAttribute('href'))`);
 log.push('روابط الفهرس: ' + (tocLinks || []).length);
-await clickVisible('المعرفة السابقة والاختبار التشخيصي');
+await clickVisible('تقييم المعرفة الأولية');
 log.push('بعد النقر: ' + await where());
 await shot('r04-prior');
 const before = fs.existsSync('/home/ubuntu/tools/opened-links.log') ? fs.readFileSync('/home/ubuntu/tools/opened-links.log', 'utf8') : '';
@@ -83,6 +83,14 @@ await clickVisible('⌂ الفهرس');
 await clickVisible('التقويم النهائي');
 log.push('بعد النقر: ' + await where());
 await shot('r09-final');
+await clickVisible('⌂ الفهرس');
+await clickVisible('بيانات التكليف وتعريف بالمشروع');
+log.push('بعد النقر: ' + await where());
+const media = await bookEval(`(async () => { const r = {}; for (const sel of ['audio', 'video']) { const m = document.querySelector(sel); if (!m) { r[sel] = 'غير موجود'; continue; } m.muted = true; try { await m.play(); await new Promise(z => setTimeout(z, 2500)); r[sel] = 'يعمل: ' + m.currentTime.toFixed(1) + ' من ' + m.duration.toFixed(0) + ' ث'; m.pause(); } catch (e) { r[sel] = 'خطأ: ' + e.message; } } return r; })()`);
+log.push('تشغيل الصوت داخل القارئ: ' + media.audio);
+log.push('تشغيل الفيديو داخل القارئ: ' + media.video);
+await bookEval(`document.querySelector('video').scrollIntoView()`); await wait(800);
+await shot('r10-video');
 fs.writeFileSync('shots/reader/log.txt', log.join('\n') + '\n');
 console.log(log.join('\n'));
 ws.close();

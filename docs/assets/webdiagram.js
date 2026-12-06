@@ -86,8 +86,9 @@
     var title = opt.title || web.title;
     var xs = [], ys = [];
     Object.keys(N).forEach(function (k) { xs.push(N[k][0]); ys.push(N[k][1]); });
-    var x0 = Math.min.apply(null, xs) - CW / 2 - 14, y0 = Math.min.apply(null, ys) - CH / 2 - 40;
-    var vw = Math.max.apply(null, xs) + CW / 2 + 14 - x0, vh = Math.max.apply(null, ys) + CH / 2 + 30 - y0;
+    var padX = (st.lost || (st.affected && Object.keys(st.affected).length)) ? 80 : 14;
+    var x0 = Math.min.apply(null, xs) - CW / 2 - padX, y0 = Math.min.apply(null, ys) - CH / 2 - 40;
+    var vw = Math.max.apply(null, xs) + CW / 2 + padX - x0, vh = Math.max.apply(null, ys) + CH / 2 + 30 - y0;
     var s = '<svg class="fw-web" xmlns="http://www.w3.org/2000/svg" viewBox="' + x0 + ' ' + y0 + ' ' + vw + ' ' + vh + '" role="img" aria-label="' + esc(title) + '">';
     s += '<title>' + esc(title) + '</title><desc>' + esc(describe(web)) + '</desc>';
     web.edges.forEach(function (e) {

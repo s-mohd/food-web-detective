@@ -43,5 +43,7 @@ cp(path.join(process.env.HOME, 'tools/camera_para.dat'), path.join(OUT, 'assets/
 if (fs.existsSync(path.join(R, 'src/ar'))) copyDir(path.join(R, 'src/ar'), path.join(OUT, 'assets/ar'));
 cp(path.join(R, 'src/marker/marker.patt'), path.join(OUT, 'assets/ar/marker.patt'));
 cp(path.join(R, 'src/marker/marker.png'), path.join(OUT, 'marker/marker.png'));
+copyDir(path.join(R, 'src/audio'), path.join(OUT, 'assets/audio'));
+copyDir(path.join(R, 'src/video'), path.join(OUT, 'assets/video'));
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 console.log('site built →', OUT);

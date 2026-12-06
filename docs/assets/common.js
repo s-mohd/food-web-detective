@@ -76,5 +76,16 @@
     injectArt();
     var t = document.body.getAttribute('data-title');
     if (t) topbar(t);
+    // زر الاستماع إلى التعليمات: في البطاقة الأولى من كل صفحة
+    var key = document.body.getAttribute('data-audio'), first = $('main > .card');
+    if (key && first) {
+      var au = new Audio(ROOT + 'assets/audio/' + key + '.mp3'); au.preload = 'none';
+      var b = h('<button type="button" class="btn secondary listen" aria-pressed="false">🔊 استمع إلى التعليمات</button>');
+      b.onclick = function () { if (au.paused) { au.play(); } else { au.pause(); au.currentTime = 0; } };
+      au.onplay = function () { b.textContent = '⏹ أوقف الصوت'; b.setAttribute('aria-pressed', 'true'); };
+      au.onpause = au.onended = function () { b.textContent = '🔊 استمع إلى التعليمات'; b.setAttribute('aria-pressed', 'false'); };
+      var host = $('div', first) || first; host.appendChild(b);
+      window.__fwAudio = au;
+    }
   });
 })();

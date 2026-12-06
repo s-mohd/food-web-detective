@@ -4,7 +4,7 @@ import path from 'node:path';
 import { execSync } from 'node:child_process';
 import QRCode from 'qrcode';
 import { chromium } from 'playwright';
-import { BODY, CHAPTERS, nav, qrs, FW, FWD, ctxRef, TB, SITE } from './content.mjs';
+import { BODY, CHAPTERS, nav, qrs, FW, FWD, ctxRef, TB, SITE, MEDIA } from './content.mjs';
 import { artBundle } from './art.mjs';
 
 const R = path.resolve(new URL('..', import.meta.url).pathname);
@@ -18,7 +18,7 @@ fs.writeFileSync(OE + '/css/book.css', CSS);
 const FONTS = ['Tajawal-Regular.ttf', 'Tajawal-Bold.ttf', 'Tajawal-ExtraBold.ttf', 'BalooBhaijaan2.ttf'];
 for (const f of FONTS) fs.copyFileSync(R + '/fonts/' + f, OE + '/fonts/' + f);
 fs.copyFileSync(R + '/src/marker/marker.png', OE + '/images/marker.png');
-if (TB && TB.image) fs.copyFileSync(R + '/textbook/' + TB.image, OE + '/images/' + TB.image);
+for (const im of (TB && TB.images) || []) fs.copyFileSync(R + '/textbook/' + im.file, OE + '/images/' + im.file);
 
 // ---------- الفصول ----------
 const svgFiles = new Set();
@@ -42,6 +42,8 @@ ${nav(ch.id, 'bottom')}
   fs.writeFileSync(OE + '/text/' + ch.id + '.xhtml', html);
 }
 
+// ---------- الصوت والفيديو ----------
+for (const m of MEDIA) { fs.mkdirSync(path.dirname(OE + '/media/' + m), { recursive: true }); fs.copyFileSync(R + '/src/' + m, OE + '/media/' + m); }
 // ---------- رموز QR ----------
 for (const [url, file] of Object.entries(qrs)) {
   const svg = await QRCode.toString(url, { type: 'svg', margin: 1, errorCorrectionLevel: 'M', color: { dark: '#24323b', light: '#ffffff' } });
@@ -83,7 +85,8 @@ const items = [
   ...FONTS.map((f, i) => `<item id="font${i}" href="fonts/${f}" media-type="font/ttf"/>`),
   '<item id="cover-image" href="images/cover.jpg" media-type="image/jpeg" properties="cover-image"/>',
   '<item id="marker" href="images/marker.png" media-type="image/png"/>',
-  ...(TB && TB.image ? [`<item id="lesson-img" href="images/${TB.image}" media-type="${TB.image.endsWith('.png') ? 'image/png' : 'image/jpeg'}"/>`] : []),
+  ...((TB && TB.images) || []).map((im, i) => `<item id="lesson-img${i}" href="images/${im.file}" media-type="image/jpeg"/>`),
+  ...[...MEDIA].map((m, i) => `<item id="media${i}" href="media/${m}" media-type="${m.endsWith('.mp3') ? 'audio/mpeg' : m.endsWith('.mp4') ? 'video/mp4' : 'image/jpeg'}"/>`),
   ...Object.values(qrs).map(f => `<item id="${f.replace('.svg', '')}" href="images/${f}" media-type="image/svg+xml"/>`),
   ...CHAPTERS.map(c => `<item id="${c.id}" href="text/${c.id}.xhtml" media-type="application/xhtml+xml"${svgFiles.has(c.id) ? ' properties="svg"' : ''}/>`),
 ];

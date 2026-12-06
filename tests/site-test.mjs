@@ -267,8 +267,33 @@ async function finalRun(plan, width = 390, name) {
   await pg.context().close();
 }
 
+// ---------- ٧ب. الصوت والفيديو ----------
+for (const p of ['index.html', 'quiz/index.html', 'low/index.html', 'mid/index.html', 'high/index.html', 'shared/index.html', 'final/index.html']) {
+  const pg = await page(390);
+  await pg.goto(BASE + p);
+  const btn = await pg.$('main > .card .listen');
+  ok(`${p}: زر «استمع إلى التعليمات» في البطاقة الأولى`, !!btn);
+  if (btn) {
+    await btn.click();
+    const playing = await pg.waitForFunction(() => window.__fwAudio && !window.__fwAudio.paused && window.__fwAudio.currentTime > 0.2, null, { timeout: 8000 }).then(() => true).catch(() => false);
+    const dur = await pg.evaluate(() => window.__fwAudio.duration);
+    ok(`${p}: الصوت يعمل (${Math.round(dur)} ث)`, playing && dur > 5);
+    await btn.click();
+    const stopped = await pg.waitForFunction(() => window.__fwAudio.paused && document.querySelector('.listen').getAttribute('aria-pressed') === 'false', null, { timeout: 3000 }).then(() => true).catch(() => false);
+    ok(`${p}: الإيقاف يوقف الصوت ويعيد الزر`, stopped);
+  }
+  await pg.context().close();
+}
+{
+  const pg = await page(390);
+  await pg.goto(BASE + 'video/index.html');
+  const r = await pg.evaluate(async () => { const v = document.querySelector('video'); const res = await fetch(v.src, { method: 'HEAD' }); return { status: res.status, type: res.headers.get('content-type'), mp4: v.canPlayType('video/mp4; codecs="avc1.64001E, mp4a.40.2"') }; });
+  ok('صفحة الفيديو: ملف MP4 متاح', r.status === 200 && /mp4/.test(r.type), JSON.stringify(r));
+  await pg.context().close();
+}
+
 // ---------- ٨. البطاقة وكل الصفحات بثلاثة عروض ----------
-for (const p of ['marker/index.html', 'mid/index.html', 'high/index.html', 'shared/index.html', 'final/index.html', 'low/index.html', 'quiz/index.html']) {
+for (const p of ['video/index.html', 'marker/index.html', 'mid/index.html', 'high/index.html', 'shared/index.html', 'final/index.html', 'low/index.html', 'quiz/index.html']) {
   for (const w of [360, 768, 1280]) {
     const pg = await page(w, 900);
     await pg.goto(BASE + p);
